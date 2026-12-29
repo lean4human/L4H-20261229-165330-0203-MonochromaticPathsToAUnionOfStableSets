@@ -9,5 +9,35 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261229-165330-0203-MonochromaticPathsToAUnionOfStableSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c01e3a6a66e463ee56a7a018ee0be7614cd149da3d86fd6827aa7d0b405015e8",
+      "source": {
+        "revision": "cfcb1d381f071ff8dec736bb3c52869d80a04cdf",
+        "path": "README.md",
+        "sha256": "c554b0b8f2b5405c28959455d0f7b4dc0e760f84b3d5a5faaf95dad6f8383c18",
+        "authors": [
+          "Bill Sands",
+          "Norbert W. Sauer",
+          "Robert E. Woodrow"
+        ],
+        "locator": "Open Problem Garden 60028, Conjecture",
+        "prior_credit": "The Garden credits Bill Sands, Norbert W. Sauer and Robert E. Woodrow. Nicolas Bousquet, William Lochet and Stéphan Thomassé distinguish the full conjecture from its bounded stability case. Jean-Philippe Chancelier formalized the two-color theorem in Rocq. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, does there exist a bound $n$ such that in every finite digraph with arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path?",
+          "title": "Monochromatic paths to a union of stable sets",
+          "value": "The known bound for a fixed stability limit can vary with that limit. The question asks whether the palette alone controls how many stable sets suffice."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，是否存在一个上界 $n$，使得在任意用 $k$ 种颜色给弧着色的有限有向图中，都能选出至多 $n$ 个稳定集，让每个顶点都可以沿一条单色有向路径到达这些稳定集的并集？",
+          "title": "通往稳定集并集的单色有向路径",
+          "value": "已有结果允许上界随稳定数限制变化。主问要确定仅凭颜色数能否控制所需的稳定集个数。"
+        }
+      }
+    }
+  }
 }

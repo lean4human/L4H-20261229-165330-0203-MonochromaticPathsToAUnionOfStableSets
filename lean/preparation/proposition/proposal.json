@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $ k $, there exists an integer $ f(k) $",
+      "id": "bound",
+      "lean_fragment": "∀ k : ℕ, 0 < k → ∃ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ D $ is a digraph",
+      "id": "digraph",
+      "lean_fragment": "∀ (V : Type) [Fintype V]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arcs are colored with $ k $ colors",
+      "id": "colors",
+      "lean_fragment": "(D : Digraph V) (color : V → V → Fin k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "union of $ f(k) $ stables sets",
+      "id": "sets",
+      "lean_fragment": "∃ I : Fin n → Set V, (∀ i, StableVertices D (I i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "stables sets",
+      "id": "stable",
+      "lean_fragment": "∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ D.Adj x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every vertex has a monochromatic path",
+      "id": "source",
+      "lean_fragment": "∀ x : V, (∃ i, x ∈ I i) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "to some vertex in $ S $",
+      "id": "endpoint",
+      "lean_fragment": "∃ i, ∃ y ∈ I i, ∃ c : Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "monochromatic path",
+      "id": "path",
+      "lean_fragment": "Relation.TransGen (fun u v => D.Adj u v ∧ color u v = c) x y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cfcb1d381f071ff8dec736bb3c52869d80a04cdf",
+  "reading": {
+    "en": {
+      "contribution": "The known bound for a fixed stability limit can vary with that limit. The question asks whether the palette alone controls how many stable sets suffice.",
+      "credit": "The Garden credits Bill Sands, Norbert W. Sauer and Robert E. Woodrow. Nicolas Bousquet, William Lochet and Stéphan Thomassé distinguish the full conjecture from its bounded stability case. Jean-Philippe Chancelier formalized the two-color theorem in Rocq. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments.",
+      "motivation": "Can a fixed number of stable sets serve as destinations for monochromatic paths from every vertex, regardless of the size of the digraph?",
+      "statement": "For each positive integer $k$, does there exist a bound $n$ such that in every finite digraph with arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path?",
+      "title": "Monochromatic paths to a union of stable sets"
+    },
+    "zh": {
+      "contribution": "已有结果允许上界随稳定数限制变化。主问要确定仅凭颜色数能否控制所需的稳定集个数。",
+      "credit": "原帖将猜想归于 Bill Sands、Norbert W. Sauer 和 Robert E. Woodrow。Nicolas Bousquet、William Lochet 和 Stéphan Thomassé 区分了一般猜想与稳定数有界的情形。Jean-Philippe Chancelier 用 Rocq 形式化了两色定理。稳定集定义和路径约定沿用 Open Math Agents 的 @Mapika 的写法。竞赛图特例由 Paul Erdős 提出。",
+      "motivation": "无论有向图有多大，只看弧的颜色数，能否选出有限个稳定集，让每个顶点都能沿单色路径到达其中之一？",
+      "statement": "对每个正整数 $k$，是否存在一个上界 $n$，使得在任意用 $k$ 种颜色给弧着色的有限有向图中，都能选出至多 $n$ 个稳定集，让每个顶点都可以沿一条单色有向路径到达这些稳定集的并集？",
+      "title": "通往稳定集并集的单色有向路径"
+    }
+  },
+  "repository": "lean4human/L4H-20261229-165330-0203-MonochromaticPathsToAUnionOfStableSets",
+  "review_scope": {
+    "boundary_cases": "The empty graph is allowed. A vertex already in a chosen set uses a zero-length path. Opposite arcs may carry different colors. Empty stable sets allow padding. A palette may have one color.",
+    "correspondence": {
+      "conclusion": "From each vertex there is a path in one color ending in the union of the chosen stable sets.",
+      "correspondence": "The first disjunct covers membership in the union. Otherwise the endpoint and one color are chosen after the start. TransGen gives a nonempty directed walk using only that color. Removing repeated segments gives a path with the same endpoints. Positive palette size permits extending an arc coloring to nonarcs.",
+      "definitions": "StableVertices tests both orders of each distinct pair. ReachesUnion chooses a family of stable sets before quantifying over starting vertices. Only values of the color function on arcs matter.",
+      "hypotheses": "The digraph is finite, with at most one arc per ordered pair. Opposite arcs may coexist. A stable set has no arc between distinct members. Loops are immaterial. Empty sets and unused colors are allowed. A vertex in the union may take a path of length zero. The endpoint and color may depend on the starting vertex.",
+      "reviewer": "site-review-w1FfChzbwhYdVVmBn6szsJry3yZh6hisPfdHioIGLEw",
+      "scope": "The number of sets is chosen after the palette size and before the vertex set, the digraph and the coloring. No bound on the size of a stable set is used.",
+      "source_statement": "For each positive integer $k$, does there exist a bound $n$ such that in every finite digraph with arcs colored from $k$ colors one can choose at most $n$ stable sets whose union can be reached from every vertex by a monochromatic directed path?"
+    },
+    "dependencies": "Mathlib Digraph, Fin, Set, Fintype and Relation.TransGen. StableVertices and ReachesUnion are defined in this file.",
+    "domains": "Finite digraphs, positive palette size, arc colors chosen independently. All stability numbers are allowed.",
+    "nonvacuity": "A tournament on two vertices with one colored arc has stability number one. Only the head of that arc is reachable from both vertices. The direction of the path matters.",
+    "preparer": "site-publication-cfcb1d381f071ff8dec736bb3c52869d80a04cdf",
+    "reviewer": "site-review-w1FfChzbwhYdVVmBn6szsJry3yZh6hisPfdHioIGLEw",
+    "source_sha256": "c554b0b8f2b5405c28959455d0f7b4dc0e760f84b3d5a5faaf95dad6f8383c18",
+    "target_digest": "c01e3a6a66e463ee56a7a018ee0be7614cd149da3d86fd6827aa7d0b405015e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bill Sands",
+      "Norbert W. Sauer",
+      "Robert E. Woodrow"
+    ],
+    "locator": "Open Problem Garden 60028, Conjecture",
+    "path": "README.md",
+    "prior_credit": "The Garden credits Bill Sands, Norbert W. Sauer and Robert E. Woodrow. Nicolas Bousquet, William Lochet and Stéphan Thomassé distinguish the full conjecture from its bounded stability case. Jean-Philippe Chancelier formalized the two-color theorem in Rocq. The stable set definition and path conventions follow @Mapika in Open Math Agents. Paul Erdős posed the special case for tournaments.",
+    "revision": "cfcb1d381f071ff8dec736bb3c52869d80a04cdf",
+    "sha256": "c554b0b8f2b5405c28959455d0f7b4dc0e760f84b3d5a5faaf95dad6f8383c18"
+  },
+  "source_digest": "c554b0b8f2b5405c28959455d0f7b4dc0e760f84b3d5a5faaf95dad6f8383c18",
+  "sources": {
+    "README.md": {
+      "sha256": "c554b0b8f2b5405c28959455d0f7b4dc0e760f84b3d5a5faaf95dad6f8383c18"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Digraph.Basic\n\ndef StableVertices {V : Type} (D : Digraph V) (S : Set V) : Prop :=\n  ∀ x ∈ S, ∀ y ∈ S, x ≠ y → ¬ D.Adj x y\n\ndef ReachesUnion {V : Type} (D : Digraph V) {k : ℕ}\n    (color : V → V → Fin k) (n : ℕ) : Prop :=\n  ∃ I : Fin n → Set V, (∀ i, StableVertices D (I i)) ∧\n    ∀ x : V, (∃ i, x ∈ I i) ∨\n      ∃ i, ∃ y ∈ I i, ∃ c : Fin k,\n        Relation.TransGen (fun u v => D.Adj u v ∧ color u v = c) x y\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k → ∃ n : ℕ, ∀ (V : Type) [Fintype V]\n    (D : Digraph V) (color : V → V → Fin k), ReachesUnion D color n\n",
+    "state": "preparing",
+    "target_digest": "c01e3a6a66e463ee56a7a018ee0be7614cd149da3d86fd6827aa7d0b405015e8"
+  },
+  "target_id": "proposition"
+}
